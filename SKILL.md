@@ -3,12 +3,12 @@ name: app-design
 description: 高质量 App 端视觉设计。Flutter、SwiftUI（iOS）、Compose（Android）原生 UI 的视觉重塑/美化/去模板化。强调独特艺术方向、签名元素与平台原生质感，拒绝模板化 AI 风。仅做视觉层；不用于从零产品的 PRD→原型全流程（用 product-prototype-generation，全局可用）、不用于无障碍专项审计（用 accessibility）、不用于 Web 端视觉设计（用 frontend-design）。
 license: MIT
 metadata:
-  version: "1.8.3"
+  version: "1.8.4"
   platforms: "flutter,ios,android"
   last-updated: "2026-12-17"
 ---
 
-# App Design V1.8.3（App 端）
+# App Design V1.8.4（App 端）
 
 ## 触发条件
 - 用户要求**重塑/美化/去模板化** App 端 UI：Flutter Widget、SwiftUI View、Compose UI、iOS 设计、Android 设计、移动端原生界面
@@ -180,6 +180,7 @@ Expressive 形状滥用 · Liquid Glass 用在内容层（**禁用**）· 渐变
 - [ ] 按钮位/标准单：主 CTA 唯一常驻，层级按位序/间距/字号
 - [ ] 色号字号：标准单存在且全页同值，色号/字号/控件档未超单
 - [ ] 图标/插图：按哲学层风格生成分支（白名单生成/黑名单固定/角色级回退），16px 三判据见哲学层 §图标规范·风格生成分支
+- [ ] AI：涉及生成式 AI 的界面已过哲学层 §交互规范 · 生成式 AI 交互基线（标识 / 可编辑·撤销·重试 / 不可逆先确认 / 不确定标注 / 等待 / 多版本 / 隐私）；无 AI 功能则跳过
 - [ ] AI 指纹与排印：无 Brief 依据时未命中 chrome 级指纹；标题无单词级强调、标签非全大写、行长符合 §排印 treatment（含衬线例外）、双 family 可辨（回指哲学层 §AI 指纹 / §字体规范 · 排印 treatment）
 - [ ] 首跑与落点：图标无占位、启动屏无白闪、引导可跳过；主操作在拇指可达区（哲学层 §交互规范 · 首跑与冷启动 / §布局与对齐）
 
@@ -234,6 +235,7 @@ Expressive 形状滥用 · Liquid Glass 用在内容层（**禁用**）· 渐变
 - [ ] 按钮位/标准单：主 CTA 唯一常驻，层级按位序/间距/字号
 - [ ] 色号字号：标准单存在且全页同值，色号/字号/控件档未超单
 - [ ] 图标/插图：按哲学层风格生成分支（白名单生成/黑名单固定/角色级回退），16px 三判据见哲学层 §图标规范·风格生成分支
+- [ ] AI：涉及生成式 AI 的界面已过哲学层 §交互规范 · 生成式 AI 交互基线（标识 / 可编辑·撤销·重试 / 不可逆先确认 / 不确定标注 / 等待 / 多版本 / 隐私）；无 AI 功能则跳过
 - [ ] AI 指纹与排印：无 Brief 依据时未命中 chrome 级指纹；标题无单词级强调、标签非全大写、行长符合 §排印 treatment（含衬线例外）、双 family 可辨（回指哲学层 §AI 指纹 / §字体规范 · 排印 treatment）
 - [ ] 首跑与落点：图标无占位、启动屏无白闪、引导可跳过；主操作在拇指可达区（哲学层 §交互规范 · 首跑与冷启动 / §布局与对齐）
 
@@ -286,6 +288,7 @@ Expressive 形状滥用 · Liquid Glass 用在内容层（**禁用**）· 渐变
 - [ ] 按钮位/标准单：主 CTA 唯一常驻，层级按位序/间距/字号
 - [ ] 色号字号：标准单存在且全页同值，色号/字号/控件档未超单
 - [ ] 图标/插图：按哲学层风格生成分支（白名单生成/黑名单固定/角色级回退），16px 三判据见哲学层 §图标规范·风格生成分支
+- [ ] AI：涉及生成式 AI 的界面已过哲学层 §交互规范 · 生成式 AI 交互基线（标识 / 可编辑·撤销·重试 / 不可逆先确认 / 不确定标注 / 等待 / 多版本 / 隐私）；无 AI 功能则跳过
 - [ ] AI 指纹与排印：无 Brief 依据时未命中 chrome 级指纹；标题无单词级强调、标签非全大写、行长符合 §排印 treatment（含衬线例外）、双 family 可辨（回指哲学层 §AI 指纹 / §字体规范 · 排印 treatment）
 - [ ] 首跑与落点：图标无占位、启动屏无白闪、引导可跳过；主操作在拇指可达区（哲学层 §交互规范 · 首跑与冷启动 / §布局与对齐）
 
@@ -317,7 +320,8 @@ App 记录项 5 条（**记录项**，非硬禁令，交付时自检回填）与
 AI：涉及生成式 AI 的界面须过哲学层 §交互规范 · 生成式 AI 交互基线（标识 / 可编辑·撤销·重试 / 不可逆先确认 / 不确定标注 / 等待 / 多版本 / 隐私）；无 AI 功能则跳过。
 
 ## 维护说明
-- 版本：1.8.3（2026-12-17），哲学层共享 `design-spec/references/ui-design-philosophy.md`（配套 v2.11.1）
+- 版本：1.8.4（2026-12-17），哲学层共享 `design-spec/references/ui-design-philosophy.md`（配套 v2.11.1）
+- v1.8.4：三分支质量自检各 +1 行（AI 生成式界面基线独立自检，措辞对齐 frontend-design）；锚不变 v2.11.1
 - v1.8.3：§自适应布局 的滚动驱动动效条（`animation-timeline` / `@supports`）归位为 Web-only 说明并改指 `frontend-design`（App 端不适用，不替换条款）；锚不变 v2.11.1
 - v1.8.2：2026-12-17 复核订正（来源 `docs/review/design-spec-review-20261217.md` §3）——Compose M3 平台事实 experimental 名单移除已 graduate 可作默认位的 FloatingToolbar / HorizontalFloatingToolbar，补齐 MaterialShapes + toShape/toPath / Modifier.carouselParallaxScrollEffect / LoadingIndicatorDefaults / PullToRefreshDefaults.LoadingIndicator / AppBarWithSearchColors，独立静态 Sheet 订正为 BottomSheet；Nav3 最新 stable 1.2.2 日期订正为 2026-11-18、Material3 Adaptive 最新 stable 1.3.0 日期订正为 2026-08-12；同步哲学层 v2.11.1
 - v1.8.1：2026-12-17 季度复核落地——L1 路由补「交互规范（表单与校验 / 性能预算）」与新建分支「排印 treatment」；§自适应布局 补 1 条「iOS 不按宽度换导航」（iPhone 全宽 TabBar / iPadOS 18+ 顶部 Tab 条 / 禁旧式三列）；§形态与共存 补「安全区分层不整页内缩」以及 位移不是重排 / 不 letterbox / 形态变化不换页保完整状态项，「页面不自绘折痕避让」上提为跨端条（SwiftUI 分支折痕条改指跨端条）；三分支质量自检各 +1 行（AI 指纹与排印 treatment）；Compose M3 平台事实同步 Material Compose 1.5.0 于 2026-11-18 转 stable 与 Expressive 可用范围（实验项名单订正）、Styles API 复核日期 2026-12-17、Nav3 最新 stable 1.2.2；同步哲学层 v2.11.0
