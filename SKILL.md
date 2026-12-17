@@ -3,12 +3,12 @@ name: app-design
 description: 高质量 App 端视觉设计。Flutter、SwiftUI（iOS）、Compose（Android）原生 UI 的视觉重塑/美化/去模板化。强调独特艺术方向、签名元素与平台原生质感，拒绝模板化 AI 风。仅做视觉层；不用于从零产品的 PRD→原型全流程（用 product-prototype-generation，全局可用）、不用于无障碍专项审计（用 accessibility）、不用于 Web 端视觉设计（用 frontend-design）。
 license: MIT
 metadata:
-  version: "1.8.1"
+  version: "1.8.3"
   platforms: "flutter,ios,android"
   last-updated: "2026-12-17"
 ---
 
-# App Design V1.8.1（App 端）
+# App Design V1.8.3（App 端）
 
 ## 触发条件
 - 用户要求**重塑/美化/去模板化** App 端 UI：Flutter Widget、SwiftUI View、Compose UI、iOS 设计、Android 设计、移动端原生界面
@@ -107,7 +107,7 @@ metadata:
 - **尺寸类是两维，不挂在方向/机型上**：判定用宽高两个尺寸类，**不读 `UIDevice.orientation` / `Configuration.orientation` 做布局分支**；折叠内屏可能不响应方向请求（只有 bounds 变化），iOS 上按 `horizontalSizeClass` / `verticalSizeClass` 或容器 bounds 判定（Apple Tech Talk 111461）；Android 16（API 36）起 sw≥600dp 窗口忽略 `screenOrientation` / `resizeableActivity` / `min|maxAspectRatio`，别再以锁方向作为大屏策略
 - **平板不是放大的手机**：加列 / 加信息 / 加同屏任务（列表 + 详情常驻、侧栏导航），禁止把手机稿等比拉满或只做居中留白；iPadOS 26 自由窗口下 1/3–2/3 宽度不得塌陷，可在 sidebar ↔ tab bar 间变形（`NavigationSplitView` / `TabView` 的新版能力），**布局变更非破坏式**（不重建子树）
 - 大屏**加列不加字号**；Dynamic Type / Font Scale 放大时不得靠加大间距补偿（一屏两行即超限）；除显式横向画廊外，`overflow-x` 须在交付说明写出用途
-- 滚动驱动动效（`animation-timeline` 等）只作渐进增强：须在 `@supports` 内并保留无动画可读态
+- 滚动驱动动效（`animation-timeline` 等）与 `@supports` 属 Web-only 条款，本文件（App 端）不适用；Web 端渐进取舍见 `frontend-design`（须在 `@supports` 内并保留无动画可读态）
 
 #### 形态与共存（消费哲学层 §形态与共存）
 - 键盘与安全区：Android 用 `WindowInsets.safeDrawing` / `imePadding` + `android:windowSoftInputMode="adjustResize"`（edge-to-edge 自 targetSdk 35 强制）；iOS 用 `keyboardLayoutGuide`（`followsUndockedKeyboard` 自 iOS 15；`usesBottomSafeArea` 自 iOS 17）；Flutter 用 `viewInsets` 收键盘
@@ -248,7 +248,7 @@ Expressive 形状滥用 · Liquid Glass 用在内容层（**禁用**）· 渐变
 - 形状/间距/阴影：统一在 `Shape` / `Spacing` 对象中定义
 
 #### M3 平台事实（2026）
-- **Compose-first**：新 Android 项目默认 Compose；Material Views 1.14 为**最后一个 stable 发布**（官方 "all in on Compose"），此后仅维护。Material Compose **1.5.0 已于 2026-11-18 转 stable**（2026-12-17 核读：稳定版 1.5.0 / alpha 1.6.0-alpha03）：Expressive theming 毕业、多数 Expressive 组件（TopAppBar 家族、ButtonGroup、SplitButton、ToggleButtons、expressive 按钮 / menu / FAB、list item、motion scheme 等）已转 stable 可作默认位；仍标 experimental 的（`LoadingIndicator` / `ContainedLoadingIndicator` / `FloatingToolbar` / `HorizontalFloatingToolbar` / `AppBarWithSearch` / 独立静态 `Sheet`）仍不得作默认位；新增 `material3-ripple` 工件 + inset focus rings。Nav3 最新 stable `1.2.2`（2026-12-16）；`1.3.x` 仍 alpha（1.3.0-alpha07，2026-12-16 核 androidx releases）；Material3 Adaptive 最新 stable `1.3.0`（2026-10-07）。
+- **Compose-first**：新 Android 项目默认 Compose；Material Views 1.14 为**最后一个 stable 发布**（官方 "all in on Compose"），此后仅维护。Material Compose **1.5.0 已于 2026-11-18 转 stable**（2026-12-17 核读：稳定版 1.5.0 / alpha 1.6.0-alpha03）：Expressive theming 毕业、多数 Expressive 组件（TopAppBar 家族、ButtonGroup、SplitButton、ToggleButtons、expressive 按钮 / menu / FAB、FloatingToolbar 系列、list item、motion scheme 等）已转 stable 可作默认位；仍标 experimental 的（`LoadingIndicator` / `ContainedLoadingIndicator` / `LoadingIndicatorDefaults` / `PullToRefreshDefaults.LoadingIndicator` / `MaterialShapes` + `toShape`/`toPath` / `AppBarWithSearch` / `AppBarWithSearchColors` / `Modifier.carouselParallaxScrollEffect` / 独立静态 `BottomSheet`）仍不得作默认位；新增 `material3-ripple` 工件 + inset focus rings。Nav3 最新 stable `1.2.2`（2026-11-18）；`1.3.x` 仍 alpha（1.3.0-alpha07，2026-12-16 核 androidx releases）；Material3 Adaptive 最新 stable `1.3.0`（2026-08-12）。
 - **spacing token**：M3 Expressive layout system 提供 8dp 基准 spacing token，可编程适配设备/密度；自定义 `Spacing` 应与 8dp 基准对齐。
 - **Type scale**：支持按语言文字高度类别自适应行高；不要用固定行高覆盖，除非 Brief 明确要求。
 - **Styles API**（Compose `@Experimental`；foundation 1.12+ / BOM 2026.04.01 起可用，Material 组件原生 style 参数官方称 future releases、截至 2026-10-26 未点名版本，2026-12-17 复核 1.5.0 release notes 仍未点名）：`StyleState` 驱动按压 / 选中 / 悬停态，替代样式参数（padding / 颜色）并避免重组；**不替代 modifiers**（布局 / 手势 / 语义仍归 modifier），实验期不挤掉 stable 默认位（边界见哲学层 §平台设计语言硬规则·M3）。
@@ -317,7 +317,9 @@ App 记录项 5 条（**记录项**，非硬禁令，交付时自检回填）与
 AI：涉及生成式 AI 的界面须过哲学层 §交互规范 · 生成式 AI 交互基线（标识 / 可编辑·撤销·重试 / 不可逆先确认 / 不确定标注 / 等待 / 多版本 / 隐私）；无 AI 功能则跳过。
 
 ## 维护说明
-- 版本：1.8.1（2026-12-17），哲学层共享 `design-spec/references/ui-design-philosophy.md`（配套 v2.11.0）
+- 版本：1.8.3（2026-12-17），哲学层共享 `design-spec/references/ui-design-philosophy.md`（配套 v2.11.1）
+- v1.8.3：§自适应布局 的滚动驱动动效条（`animation-timeline` / `@supports`）归位为 Web-only 说明并改指 `frontend-design`（App 端不适用，不替换条款）；锚不变 v2.11.1
+- v1.8.2：2026-12-17 复核订正（来源 `docs/review/design-spec-review-20261217.md` §3）——Compose M3 平台事实 experimental 名单移除已 graduate 可作默认位的 FloatingToolbar / HorizontalFloatingToolbar，补齐 MaterialShapes + toShape/toPath / Modifier.carouselParallaxScrollEffect / LoadingIndicatorDefaults / PullToRefreshDefaults.LoadingIndicator / AppBarWithSearchColors，独立静态 Sheet 订正为 BottomSheet；Nav3 最新 stable 1.2.2 日期订正为 2026-11-18、Material3 Adaptive 最新 stable 1.3.0 日期订正为 2026-08-12；同步哲学层 v2.11.1
 - v1.8.1：2026-12-17 季度复核落地——L1 路由补「交互规范（表单与校验 / 性能预算）」与新建分支「排印 treatment」；§自适应布局 补 1 条「iOS 不按宽度换导航」（iPhone 全宽 TabBar / iPadOS 18+ 顶部 Tab 条 / 禁旧式三列）；§形态与共存 补「安全区分层不整页内缩」以及 位移不是重排 / 不 letterbox / 形态变化不换页保完整状态项，「页面不自绘折痕避让」上提为跨端条（SwiftUI 分支折痕条改指跨端条）；三分支质量自检各 +1 行（AI 指纹与排印 treatment）；Compose M3 平台事实同步 Material Compose 1.5.0 于 2026-11-18 转 stable 与 Expressive 可用范围（实验项名单订正）、Styles API 复核日期 2026-12-17、Nav3 最新 stable 1.2.2；同步哲学层 v2.11.0
 - v1.8.0：栅格与对齐 +1「主操作落点」；原型验收条款 +1 段（首跑与落点）；L1 补「主操作落点」「首跑/冷启动」路由；三分支质量自检各 +1 行（首跑与落点）；同步哲学层 v2.10.0
 - v1.7.0：折叠（Duo）补「系统栏竖排在持握侧」条（外屏竖持侧栏 = 状态栏 + 灵动岛 + TabBar + toolbar，横持换边、内屏竖持无侧栏；逐边避让、不写死右侧留白、侧栏为系统保留区）；形态与共存补「安全区逐边读取，不从一侧推另一侧」；SwiftUI 自检 +1（竖排系统栏）；同步哲学层 v2.9.0
