@@ -3,12 +3,12 @@ name: app-design
 description: 高质量 App 端视觉设计。Flutter、SwiftUI（iOS）、Compose（Android）原生 UI 的视觉重塑/美化/去模板化。强调独特艺术方向、签名元素与平台原生质感，拒绝模板化 AI 风。仅做视觉层；不用于从零产品的 PRD→原型全流程（用 product-prototype-generation，全局可用）、不用于无障碍专项审计（用 accessibility）、不用于 Web 端视觉设计（用 frontend-design）。
 license: MIT
 metadata:
-  version: "1.8.0"
+  version: "1.8.1"
   platforms: "flutter,ios,android"
-  last-updated: "2026-11-12"
+  last-updated: "2026-12-17"
 ---
 
-# App Design V1.8.0（App 端）
+# App Design V1.8.1（App 端）
 
 ## 触发条件
 - 用户要求**重塑/美化/去模板化** App 端 UI：Flutter Widget、SwiftUI View、Compose UI、iOS 设计、Android 设计、移动端原生界面
@@ -22,7 +22,7 @@ metadata:
 
 ### 加载分层（省 token，禁止全量读取哲学层）
 - **L0 常驻**：快速决策树 + 四层模型（每次必读；任何任务都须对照俗套校准表）
-- **L1 任务相关**：新建界面读 栅格与对齐（含主操作落点） / 组件基线落地 + Token/色彩/字体/间距 + AI 指纹（chrome 级）；改造读俗套表 + AI 指纹 + 排印 treatment（跨端条）+ 交互（含边界状态）；多端/大屏读自适应布局；多页/衔接读跨页骨架 + 页面衔接；形态/输入读形态与共存；首跑/冷启动读首跑与冷启动；语言/RTL 读国际化与 RTL；涉及 AI 生成 / 改写则读生成式 AI 基线；兼容/机型读兼容与系统下限；图标读图标规范；贴图读贴图规范+合规清单；交付前读交付闸门（记录项回填）
+- **L1 任务相关**：新建界面读 栅格与对齐（含主操作落点） / 组件基线落地 + Token/色彩/字体/间距 + 排印 treatment（跨端条）+ AI 指纹（chrome 级）+ 交互（表单与校验 / 性能预算）；改造读俗套表 + AI 指纹 + 排印 treatment（跨端条）+ 交互（含边界状态 / 表单与校验 / 性能预算）；多端/大屏读自适应布局；多页/衔接读跨页骨架 + 页面衔接；形态/输入读形态与共存；首跑/冷启动读首跑与冷启动；语言/RTL 读国际化与 RTL；涉及 AI 生成 / 改写则读生成式 AI 基线；兼容/机型读兼容与系统下限；图标读图标规范；贴图读贴图规范+合规清单；交付前读交付闸门（记录项回填）
 - **L2 参考**：无障碍完整条款 / 额度 / 版本演进 / 反面案例库（仅冲突或审计时读）
 
 ## 步骤0：推断优先，不阻断
@@ -103,6 +103,7 @@ metadata:
 #### 自适应布局（消费哲学层 §自适应布局）
 - 分支按**窗口尺寸类**而非机型或物理屏宽：Android `WindowSizeClass`（compact / medium / expanded，桌面另有 large / extra-large）、iOS size class（compact / regular；`horizontalSizeClass` / `traitCollection.horizontalSizeClass`）；读窗口宽用 `MediaQuery.sizeOf` / `LayoutBuilder`（Flutter）、`WindowSizeClass`（Compose）；布局分支禁用 `Build.MODEL` / `UIScreen.main.bounds` / UA 判断；窄窗与分屏下主操作不被遮挡、无横滚
 - **先选模式再画**：list-detail（主从）/ supporting pane（主 + 辅）/ feed（单列流）择一；导航形态随宽度切换（bottom bar → rail → drawer）——Compose `NavigationSuiteScaffold`（M3 Nav3）/ Flutter `NavigationRail` + `Drawer` / SwiftUI `NavigationSplitView`，**不手写尺寸分支与返回动画**；宽度到 medium 但高度 compact（横屏手机）时不做双栏
+- **iOS 不按宽度换导航**：iPhone 全宽都是 TabBar（折叠 iPhone Duo 的系统栏竖排在持握侧，属系统行为，不手写）；iPadOS 18+ 顶部 Tab 条可变形为侧栏——**不做「左侧常驻 rail + 列表 + 内容」旧式三列**；导航形态按平台决定，宽度只决定有没有空间换（Android bottom bar → rail → drawer；iOS 仍 TabBar，iPadOS 18+ 顶部 Tab 条；判据见哲学层 §自适应布局）
 - **尺寸类是两维，不挂在方向/机型上**：判定用宽高两个尺寸类，**不读 `UIDevice.orientation` / `Configuration.orientation` 做布局分支**；折叠内屏可能不响应方向请求（只有 bounds 变化），iOS 上按 `horizontalSizeClass` / `verticalSizeClass` 或容器 bounds 判定（Apple Tech Talk 111461）；Android 16（API 36）起 sw≥600dp 窗口忽略 `screenOrientation` / `resizeableActivity` / `min|maxAspectRatio`，别再以锁方向作为大屏策略
 - **平板不是放大的手机**：加列 / 加信息 / 加同屏任务（列表 + 详情常驻、侧栏导航），禁止把手机稿等比拉满或只做居中留白；iPadOS 26 自由窗口下 1/3–2/3 宽度不得塌陷，可在 sidebar ↔ tab bar 间变形（`NavigationSplitView` / `TabView` 的新版能力），**布局变更非破坏式**（不重建子树）
 - 大屏**加列不加字号**；Dynamic Type / Font Scale 放大时不得靠加大间距补偿（一屏两行即超限）；除显式横向画廊外，`overflow-x` 须在交付说明写出用途
@@ -111,8 +112,12 @@ metadata:
 #### 形态与共存（消费哲学层 §形态与共存）
 - 键盘与安全区：Android 用 `WindowInsets.safeDrawing` / `imePadding` + `android:windowSoftInputMode="adjustResize"`（edge-to-edge 自 targetSdk 35 强制）；iOS 用 `keyboardLayoutGuide`（`followsUndockedKeyboard` 自 iOS 15；`usesBottomSafeArea` 自 iOS 17）；Flutter 用 `viewInsets` 收键盘
 - **安全区逐边读取，不从一侧推另一侧**：四边独立取（`WindowInsets` 各边 / `safeAreaInsets`），折叠机外屏竖持是「右栏 + 底手势条」、内屏竖持是「顶栏 + 底手势条」，两侧数值不对称；侧栏换边时只改避让，不反转内容顺序（数值 owner 见 `product-prototype-generation/constants.js`）
+- **安全区分层，不整页内缩**：背景 / 出血层延伸到安全区外（System 背景 / `ignoresSafeArea` / 负 margin）；前景可点元素与文字逐边内缩到安全区内；系统栏 / 手势条区域不参与内容布局、不拿它当间距（判据见哲学层 §形态与共存）
 - 折叠按姿态：Compose Material 3 Adaptive `collectFoldingFeaturesAsState()` + `FoldingFeature`（`state` / `orientation` / `isSeparating` / `bounds`）；**无铰链角度**，不写角度分支
-- 形态重建保状态：Compose `rememberSaveable`、Flutter `PageStorageKey` / `RestorationMixin`、SwiftUI `@SceneStorage`；旋转/分屏/折叠后不重放首屏动画
+- **形态变化不换页、保完整状态项**：旋转 / 分屏拖动 / 窗口缩放 / 折叠开合后滚动位置、已填输入、选中项、播放进度、导航栈保持，不重放首屏动画、不丢焦点；**布局切换不得重建元素树**（跨尺寸类只改容器与排布，不把内容从原父节点摘出再包新容器）；实现载体：Compose `rememberSaveable`、Flutter `PageStorageKey` / `RestorationMixin`、SwiftUI `@SceneStorage`（判据见哲学层 §形态与共存）
+- **位移不是重排**：优先调整既有元素 frame（位移）而非改结构——可独立自适应的元素单独位移、协同工作的元素整体位移，**连续滚动内容（文章 / 信息流 / 列表）不位移**；系统容器（action sheet / alert / menu / popover）由系统自动避让，**不手写避让偏移**
+- **不 letterbox**：折叠开合 / 旋转 / 窗口缩放后按新可用区域重排，不保留旧比例的上下黑边
+- **页面不自绘折痕避让**：系统已内建「半折时把交互元素推离中央」，页面只按 safe area / 保留区（division / occlusion region）逐边内缩；除连续滚动内容外交互元素远离折痕；自定义锚定控件用系统 API（SwiftUI / UIKit `ReservedRegion`，iOS 27.1+ 以 SDK 为准）；折痕带只允许出现在外壳预览层（原型），不写死铰链宽度、不自绘遮罩
 - 输入：hover / 笔不承载唯一反馈；无指针设备的关键操作与焦点按 `accessibility/platforms/*` 判定
 - **共存不抢**：分屏 / 多窗口失焦时不弹模态、不自动播放音视频、不抢输入焦点（后台恢复口径见哲学层 §交互规范 · 边界状态）
 - **IME 组合态**：组合期间回车只确认候选，不触发提交 / 搜索 / 校验（行为判据，细则见哲学层 §形态与共存）
@@ -175,6 +180,7 @@ Expressive 形状滥用 · Liquid Glass 用在内容层（**禁用**）· 渐变
 - [ ] 按钮位/标准单：主 CTA 唯一常驻，层级按位序/间距/字号
 - [ ] 色号字号：标准单存在且全页同值，色号/字号/控件档未超单
 - [ ] 图标/插图：按哲学层风格生成分支（白名单生成/黑名单固定/角色级回退），16px 三判据见哲学层 §图标规范·风格生成分支
+- [ ] AI 指纹与排印：无 Brief 依据时未命中 chrome 级指纹；标题无单词级强调、标签非全大写、行长符合 §排印 treatment（含衬线例外）、双 family 可辨（回指哲学层 §AI 指纹 / §字体规范 · 排印 treatment）
 - [ ] 首跑与落点：图标无占位、启动屏无白闪、引导可跳过；主操作在拇指可达区（哲学层 §交互规范 · 首跑与冷启动 / §布局与对齐）
 
 ---
@@ -206,7 +212,7 @@ Expressive 形状滥用 · Liquid Glass 用在内容层（**禁用**）· 渐变
 #### 折叠（iPhone Duo）
 
 - 分栏用 `NavigationSplitView`（或 `UISplitViewController`）：内屏常规宽走列表-详情，外屏 compact 回单栏；尺寸类别与机型禁令见「跨端系统落地」小节，不在此重述
-- 折痕避让：优先系统组件（sheet / alert / contextMenu / split view 自动让位）；自定义锚定控件用 `ReservedRegion`（iOS 27.1+，以 SDK 为准），不写死铰链宽度、不自绘遮罩
+- 折痕避让：**页面不自绘折痕带**（跨端条见「跨端系统落地 · 形态与共存」）；优先系统组件（sheet / alert / contextMenu / split view 自动让位），自定义锚定控件用 `ReservedRegion`（iOS 27.1+，以 SDK 为准）
 - 跨折痕网格用偶数列 + 外层边距；跨折痕连续内容保持连续滚动（后者为本仓引申，依据见哲学层 §iPhone Duo 的归因行）
 - **系统栏竖排在持握侧**：外屏竖持时状态栏 / 灵动岛 / TabBar / toolbar 同处一条侧栏，横持随持握侧换边、内屏竖持无侧栏（哲学层 §Apple · iPhone Duo）。内容按 `safeAreaInsets` **逐边**避让，不写死右侧留白、不按机型判断栏在哪边；侧栏是系统保留区，不放自有控件 / 浮层
 - 内屏被 Split View 分成两半时按当前可用宽度降级布局，不假设恒为双栏
@@ -228,6 +234,7 @@ Expressive 形状滥用 · Liquid Glass 用在内容层（**禁用**）· 渐变
 - [ ] 按钮位/标准单：主 CTA 唯一常驻，层级按位序/间距/字号
 - [ ] 色号字号：标准单存在且全页同值，色号/字号/控件档未超单
 - [ ] 图标/插图：按哲学层风格生成分支（白名单生成/黑名单固定/角色级回退），16px 三判据见哲学层 §图标规范·风格生成分支
+- [ ] AI 指纹与排印：无 Brief 依据时未命中 chrome 级指纹；标题无单词级强调、标签非全大写、行长符合 §排印 treatment（含衬线例外）、双 family 可辨（回指哲学层 §AI 指纹 / §字体规范 · 排印 treatment）
 - [ ] 首跑与落点：图标无占位、启动屏无白闪、引导可跳过；主操作在拇指可达区（哲学层 §交互规范 · 首跑与冷启动 / §布局与对齐）
 
 ---
@@ -241,10 +248,10 @@ Expressive 形状滥用 · Liquid Glass 用在内容层（**禁用**）· 渐变
 - 形状/间距/阴影：统一在 `Shape` / `Spacing` 对象中定义
 
 #### M3 平台事实（2026）
-- **Compose-first**：新 Android 项目默认 Compose；Material Views 1.14 为**最后一个 stable 发布**（官方 "all in on Compose"），此后仅维护。
+- **Compose-first**：新 Android 项目默认 Compose；Material Views 1.14 为**最后一个 stable 发布**（官方 "all in on Compose"），此后仅维护。Material Compose **1.5.0 已于 2026-11-18 转 stable**（2026-12-17 核读：稳定版 1.5.0 / alpha 1.6.0-alpha03）：Expressive theming 毕业、多数 Expressive 组件（TopAppBar 家族、ButtonGroup、SplitButton、ToggleButtons、expressive 按钮 / menu / FAB、list item、motion scheme 等）已转 stable 可作默认位；仍标 experimental 的（`LoadingIndicator` / `ContainedLoadingIndicator` / `FloatingToolbar` / `HorizontalFloatingToolbar` / `AppBarWithSearch` / 独立静态 `Sheet`）仍不得作默认位；新增 `material3-ripple` 工件 + inset focus rings。Nav3 最新 stable `1.2.2`（2026-12-16）；`1.3.x` 仍 alpha（1.3.0-alpha07，2026-12-16 核 androidx releases）；Material3 Adaptive 最新 stable `1.3.0`（2026-10-07）。
 - **spacing token**：M3 Expressive layout system 提供 8dp 基准 spacing token，可编程适配设备/密度；自定义 `Spacing` 应与 8dp 基准对齐。
 - **Type scale**：支持按语言文字高度类别自适应行高；不要用固定行高覆盖，除非 Brief 明确要求。
-- **Styles API**（Compose `@Experimental`；foundation 1.12+ / BOM 2026.04.01 起可用，Material 组件原生 style 参数官方称 future releases、截至 2026-10-26 未点名版本）：`StyleState` 驱动按压 / 选中 / 悬停态，替代样式参数（padding / 颜色）并避免重组；**不替代 modifiers**（布局 / 手势 / 语义仍归 modifier），实验期不挤掉 stable 默认位（边界见哲学层 §平台设计语言硬规则·M3）。
+- **Styles API**（Compose `@Experimental`；foundation 1.12+ / BOM 2026.04.01 起可用，Material 组件原生 style 参数官方称 future releases、截至 2026-10-26 未点名版本，2026-12-17 复核 1.5.0 release notes 仍未点名）：`StyleState` 驱动按压 / 选中 / 悬停态，替代样式参数（padding / 颜色）并避免重组；**不替代 modifiers**（布局 / 手势 / 语义仍归 modifier），实验期不挤掉 stable 默认位（边界见哲学层 §平台设计语言硬规则·M3）。
 
 #### 签名元素库
 - **AnimatedVisibility + Enter/ExitTransition**：克制的显隐动画
@@ -279,6 +286,7 @@ Expressive 形状滥用 · Liquid Glass 用在内容层（**禁用**）· 渐变
 - [ ] 按钮位/标准单：主 CTA 唯一常驻，层级按位序/间距/字号
 - [ ] 色号字号：标准单存在且全页同值，色号/字号/控件档未超单
 - [ ] 图标/插图：按哲学层风格生成分支（白名单生成/黑名单固定/角色级回退），16px 三判据见哲学层 §图标规范·风格生成分支
+- [ ] AI 指纹与排印：无 Brief 依据时未命中 chrome 级指纹；标题无单词级强调、标签非全大写、行长符合 §排印 treatment（含衬线例外）、双 family 可辨（回指哲学层 §AI 指纹 / §字体规范 · 排印 treatment）
 - [ ] 首跑与落点：图标无占位、启动屏无白闪、引导可跳过；主操作在拇指可达区（哲学层 §交互规范 · 首跑与冷启动 / §布局与对齐）
 
 ---
@@ -309,7 +317,8 @@ App 记录项 5 条（**记录项**，非硬禁令，交付时自检回填）与
 AI：涉及生成式 AI 的界面须过哲学层 §交互规范 · 生成式 AI 交互基线（标识 / 可编辑·撤销·重试 / 不可逆先确认 / 不确定标注 / 等待 / 多版本 / 隐私）；无 AI 功能则跳过。
 
 ## 维护说明
-- 版本：1.8.0（2026-11-12），哲学层共享 `design-spec/references/ui-design-philosophy.md`（配套 v2.10.0）
+- 版本：1.8.1（2026-12-17），哲学层共享 `design-spec/references/ui-design-philosophy.md`（配套 v2.11.0）
+- v1.8.1：2026-12-17 季度复核落地——L1 路由补「交互规范（表单与校验 / 性能预算）」与新建分支「排印 treatment」；§自适应布局 补 1 条「iOS 不按宽度换导航」（iPhone 全宽 TabBar / iPadOS 18+ 顶部 Tab 条 / 禁旧式三列）；§形态与共存 补「安全区分层不整页内缩」以及 位移不是重排 / 不 letterbox / 形态变化不换页保完整状态项，「页面不自绘折痕避让」上提为跨端条（SwiftUI 分支折痕条改指跨端条）；三分支质量自检各 +1 行（AI 指纹与排印 treatment）；Compose M3 平台事实同步 Material Compose 1.5.0 于 2026-11-18 转 stable 与 Expressive 可用范围（实验项名单订正）、Styles API 复核日期 2026-12-17、Nav3 最新 stable 1.2.2；同步哲学层 v2.11.0
 - v1.8.0：栅格与对齐 +1「主操作落点」；原型验收条款 +1 段（首跑与落点）；L1 补「主操作落点」「首跑/冷启动」路由；三分支质量自检各 +1 行（首跑与落点）；同步哲学层 v2.10.0
 - v1.7.0：折叠（Duo）补「系统栏竖排在持握侧」条（外屏竖持侧栏 = 状态栏 + 灵动岛 + TabBar + toolbar，横持换边、内屏竖持无侧栏；逐边避让、不写死右侧留白、侧栏为系统保留区）；形态与共存补「安全区逐边读取，不从一侧推另一侧」；SwiftUI 自检 +1（竖排系统栏）；同步哲学层 v2.9.0
 - v1.6.0：§自适应布局 +3 条（尺寸类两维不挂方向/机型 / 平板不是放大的手机 / 大屏加列不加字号保留）；同步哲学层 v2.8.0（Android 16 强制自适应、iPadOS 26 自由窗口）
