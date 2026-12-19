@@ -1,0 +1,34 @@
+# app-design 变更历史（正文迁入）
+
+- v1.8.4：三分支质量自检各 +1 行（AI 生成式界面基线独立自检，措辞对齐 frontend-design）；锚不变 v2.11.1
+- v1.8.3：§自适应布局 的滚动驱动动效条（`animation-timeline` / `@supports`）归位为 Web-only 说明并改指 `frontend-design`（App 端不适用，不替换条款）；锚不变 v2.11.1
+- v1.8.2：2026-12-17 复核订正（来源 `docs/review/design-spec-review-20261217.md` §3）——Compose M3 平台事实 experimental 名单移除已 graduate 可作默认位的 FloatingToolbar / HorizontalFloatingToolbar，补齐 MaterialShapes + toShape/toPath / Modifier.carouselParallaxScrollEffect / LoadingIndicatorDefaults / PullToRefreshDefaults.LoadingIndicator / AppBarWithSearchColors，独立静态 Sheet 订正为 BottomSheet；Nav3 最新 stable 1.2.2 日期订正为 2026-11-18、Material3 Adaptive 最新 stable 1.3.0 日期订正为 2026-08-12；同步哲学层 v2.11.1
+- v1.8.1：2026-12-17 季度复核落地——L1 路由补「交互规范（表单与校验 / 性能预算）」与新建分支「排印 treatment」；§自适应布局 补 1 条「iOS 不按宽度换导航」（iPhone 全宽 TabBar / iPadOS 18+ 顶部 Tab 条 / 禁旧式三列）；§形态与共存 补「安全区分层不整页内缩」以及 位移不是重排 / 不 letterbox / 形态变化不换页保完整状态项，「页面不自绘折痕避让」上提为跨端条（SwiftUI 分支折痕条改指跨端条）；三分支质量自检各 +1 行（AI 指纹与排印 treatment）；Compose M3 平台事实同步 Material Compose 1.5.0 于 2026-11-18 转 stable 与 Expressive 可用范围（实验项名单订正）、Styles API 复核日期 2026-12-17、Nav3 最新 stable 1.2.2；同步哲学层 v2.11.0
+- v1.8.0：栅格与对齐 +1「主操作落点」；原型验收条款 +1 段（首跑与落点）；L1 补「主操作落点」「首跑/冷启动」路由；三分支质量自检各 +1 行（首跑与落点）；同步哲学层 v2.10.0
+- v1.7.0：折叠（Duo）补「系统栏竖排在持握侧」条（外屏竖持侧栏 = 状态栏 + 灵动岛 + TabBar + toolbar，横持换边、内屏竖持无侧栏；逐边避让、不写死右侧留白、侧栏为系统保留区）；形态与共存补「安全区逐边读取，不从一侧推另一侧」；SwiftUI 自检 +1（竖排系统栏）；同步哲学层 v2.9.0
+- v1.6.0：§自适应布局 +3 条（尺寸类两维不挂方向/机型 / 平板不是放大的手机 / 大屏加列不加字号保留）；同步哲学层 v2.8.0（Android 16 强制自适应、iPadOS 26 自由窗口）
+- v1.5.0：标准单前置（步骤-1）+ 图标/插图风格生成分支 + 按钮位自检（三分支各+1）；配套哲学层 v2.7.0
+- 锚语义：上面「配套」= 本文件内容**最后一次同步**的哲学层版本；哲学层仅兼容且未触及本文件章节时允许滞后，触及须 bump 本文件版本并同步锚（见哲学层 §维护说明；校验 `design-spec/scripts/check-design-spec.py --only anchors`）
+- v1.4.1：同步哲学层 v2.6.1（M3 Nav3 补成熟度：`1.2.x` stable，可直接作默认导航实现；本文件判据未动，仅同步锚）
+- v1.4.0：App 俗套表摘要块 +1「AI 默认 Material 紫」（权威源 §俗套校准表 · App 同步新增，`summary` 断言要求集合相等）；配套哲学层 v2.6.0
+- v1.3.1：修正 L1 哲学层指针双前缀（`design-spec/design-spec/references/` → `design-spec/references/`，原指向不存在路径）；许可证 MIT-0 → MIT；**判据未动**，锚不变 v2.5.0
+- v1.3.0：新增 5 节（栅格与对齐 / 组件基线落地 / 跨页骨架 / 页面衔接 / 兼容与系统下限）+ 三分支自检各 3 行；L1 补 5 章路由；配套哲学层 v2.5.0
+- v1.2.15：三分支质量自检各 +1 行（表单错误态以文本 + 平台焦点 API、占位符不作标签）；配套哲学层 v2.4.14
+- v1.2.14：新增「国际化与 RTL」小节（镜像 API / 文案不写死 / 排版随语言 / 本地化格式）+ L1 路由；配套哲学层 v2.4.12
+- v1.2.13：折叠（iPhone Duo）块「跨折痕连续内容保持连续滚动」条标明**本仓引申**（依据见哲学层 §iPhone Duo 归因行）；配套哲学层 v2.4.11（`ReservedRegion` 版本口径统一为「以 SDK 为准」）
+- v1.2.12：镜像审计补 3 处（皆消费哲学层既有判据，无新增口径）——`自适应布局` 补第 2 条（模式选择 + 导航随宽度切换）；`形态与共存` 补 2 条（失焦共存、组合输入回车不提交）；锚不变 v2.4.10
+- v1.2.11：`跨端系统落地` 补「iOS 全屏背景（iOS 26+）」条（系统 `backgroundExtensionEffect`，不自绘镜像 / 模糊 / 渐变遮罩）；配套哲学层 v2.4.10（含锚滞后 2 位收口）
+- v1.2.10：配套哲学层 v2.4.7（版本/指针同步，无新增条款；本批改动在哲学层 §俗套校准表 · App 的例外指针与结构整理，本文件摘要不变）
+- v1.2.9：SwiftUI 分支新增「折叠（iPhone Duo）」小节（`NavigationSplitView` 分栏 / 折痕避让与 `ReservedRegion` / 跨折痕偶数列与连续内容 / 内屏半宽按可用宽度降级）；SwiftUI 自检加折叠项；配套哲学层 v2.4.6
+- v1.2.8：iOS Liquid Glass 条补瞬态例外（内容层滑块 / 开关在操作瞬间可呈玻璃外观，非常驻；细则回指哲学层 §平台设计语言硬规则 · Apple）；配套哲学层 v2.4.5
+- v1.2.7：新增「形态与共存」小节（insets / IME、折叠姿态、形态重建保状态、输入能力）+ L1 路由；Compose 自检「系统栏」改指针避免同文件第二份 `WindowInsets`；配套哲学层 v2.4.4
+- v1.2.6：新增「自适应布局」小节（窗口尺寸类、多窗口/分屏、字号放大不靠间距补偿、滚动驱动降级）+ L1 补多端/大屏路由；iOS size class 按 compact / regular 拆写（补 `horizontalSizeClass`）；AI 基线简写 6 标签补齐为 7 标签；配套哲学层 v2.4.3
+- v1.2.5：Styles 条补「截至 2026-10-26 未点名版本」时效标注（配合哲学层时效守卫）；配套哲学层 v2.4.2
+- v1.2.4：新增「跨端 AI 基线」小节（消费哲学层 §交互规范）+ 原型验收补 AI 项；配套哲学层 v2.4.1
+- v1.2.3：Compose 分支「M3 平台事实」补 Styles API（实验期边界：替代样式参数、不替代 modifiers、不压 stable 默认位）并把 Compose-first 条订正为 Views 1.14「最后一个 stable 发布」+ Material Compose 1.5.0 预计 2026 H2 转 stable；Compose 自检加 Styles API 项；配套哲学层 v2.4.0
+- v1.2.2：App 原型验收条款 5 条与 Web 闸门 1 行并入哲学层 §交付闸门（改指针）；加载分层补交付闸门；配套哲学层 v2.3.6
+- v1.2.1：配套哲学层 v2.3.5（版本/指针同步，无新增条款）
+- v1.2.0：平台硬规则补 SF Symbols 渲染模式与触觉边界；Compose 分支技术栈检测标 Compose-first；Compose 自检加 Predictive Back / Dynamic Color；SwiftUI 自检加渲染模式；三处版本号统一
+- v1.1.1：Compose 分支新增「M3 平台事实（2026）」三行注记（Compose-first / Views 维护模式、8dp spacing token、type scale 语言高度自适应）
+- v1.1.0：新增「跨端系统落地」章节（三层 Token 映射、17pt/sp、tonalElevation、Liquid Glass/M3 Expressive 硬规则、边界状态含低电量 API）；暗色「反转规则」改为「语义重映射」
+- 三平台俗套清单/签名元素库可独立演进，不影响哲学层
